@@ -18,7 +18,7 @@ import (
 )
 
 // Version is this plugin's version.
-const Version = "0.0.0" // x-release-please-version
+const Version = "0.1.0" // x-release-please-version
 
 func init() {
 	sdk.Register(sdk.Plugin{
