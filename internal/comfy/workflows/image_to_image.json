@@ -1,0 +1,15 @@
+{
+  "unet": {"class_type": "UNETLoader", "inputs": {"unet_name": "z_image_turbo_bf16.safetensors", "weight_dtype": "default"}},
+  "model": {"class_type": "ModelSamplingAuraFlow", "inputs": {"model": ["unet", 0], "shift": 3.0}},
+  "clip": {"class_type": "CLIPLoader", "inputs": {"clip_name": "qwen_3_4b.safetensors", "type": "lumina2"}},
+  "vae": {"class_type": "VAELoader", "inputs": {"vae_name": "ae.safetensors"}},
+  "positive": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["clip", 0], "text": ""}},
+  "negative": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["clip", 0], "text": ""}},
+  "image1": {"class_type": "LoadImage", "inputs": {"image": ""}},
+  "scale": {"class_type": "ImageScale", "inputs": {"image": ["image1", 0], "upscale_method": "lanczos", "width": 1024, "height": 1024, "crop": "center"}},
+  "encode": {"class_type": "VAEEncode", "inputs": {"pixels": ["scale", 0], "vae": ["vae", 0]}},
+  "latent": {"class_type": "RepeatLatentBatch", "inputs": {"samples": ["encode", 0], "amount": 1}},
+  "sampler": {"class_type": "KSampler", "inputs": {"model": ["model", 0], "positive": ["positive", 0], "negative": ["negative", 0], "latent_image": ["latent", 0], "seed": 0, "steps": 8, "cfg": 1.0, "sampler_name": "res_multistep", "scheduler": "simple", "denoise": 0.65}},
+  "decode": {"class_type": "VAEDecode", "inputs": {"samples": ["sampler", 0], "vae": ["vae", 0]}},
+  "save": {"class_type": "SaveImage", "inputs": {"images": ["decode", 0], "filename_prefix": "orc/image"}}
+}

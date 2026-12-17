@@ -1,0 +1,7 @@
+ORC plugin for ComfyUI
+Copyright 2026 Layer AI, Inc.
+
+This product includes software developed at Layer AI, Inc. (https://layer.ai).
+
+ComfyUI is developed by Comfy Org and its contributors (https://github.com/comfyanonymous/ComfyUI).
+This plugin talks to a ComfyUI server over its HTTP API and includes none of its code.
