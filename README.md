@@ -157,9 +157,8 @@ and `orc plan` against a fake ComfyUI server. The workflows are in
 [`internal/comfy/workflows`](internal/comfy/workflows), in ComfyUI's API format: load one in
 ComfyUI to try it by hand.
 
-The plugin needs an orc with asset annotations, multipart uploads and a describe that reads the
-config, which no release has yet: until one does, build orc from `main`. `go.mod` pins the
-end-to-end test's orc to a commit on `main`.
+The plugin needs orc 0.7.0 or later, which has asset annotations, multipart uploads and a
+describe that reads the config.
 
 ## License
 
