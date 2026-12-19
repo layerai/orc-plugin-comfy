@@ -197,7 +197,7 @@ func TestComposePrompt(t *testing.T) {
 		Input{Node: "entity.yeti2", Kind: "entity", Prompt: "A white yeti with two curled horns."},
 	)
 
-	want := `the yeti at the festival gate. brand colors #1B3A5C, #F2B33D. a white yeti with two curled horns. the text "The festival is here"`
+	want := `the yeti at the festival gate. a dark blue and amber color scheme. a white yeti with two curled horns. the text "The festival is here"`
 	if got := ComposePrompt(req); got != want {
 		t.Errorf("prompt =\n%s\nwant\n%s", got, want)
 	}
