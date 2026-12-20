@@ -52,8 +52,9 @@ Input images are, in order: the outputs of upstream assets (`from`), material fi
 of entities (`front` first) and their reference files. ComfyUI loads PNG, JPEG and WebP, so other
 files, such as an SVG logo, are skipped.
 
-The prompt is the asset's `prompt`, then each entity's `prompt`, a brand's palette as
-`brand colors #1B3A5C, ...`, and copy text as `the text "..."`, joined into sentences.
+The prompt is the asset's `prompt`, then each entity's `prompt`, a brand's palette in
+words, like `a dark blue and amber color scheme` for `#1B3A5C` and `#F2B33D` (a model draws a hex code
+as text), and copy text as `the text "..."`, joined into sentences.
 
 ### Model files
 

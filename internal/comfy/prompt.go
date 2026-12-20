@@ -6,7 +6,7 @@ import (
 
 // ComposePrompt is the text a workflow is prompted with: the asset's prompt,
 // then what its inputs add. Entities add their prompt, and brands their
-// palette; copy and feed values add their text, quoted, for the image to
+// palette as color names, since a model draws a hex code as text; copy and feed values add their text, quoted, for the image to
 // show. Parts are joined into sentences, each once.
 func ComposePrompt(req Request) string {
 	var parts []string
@@ -26,8 +26,8 @@ func ComposePrompt(req Request) string {
 		switch in.Kind {
 		case "entity":
 			add(in.Prompt)
-			if len(in.Palette) > 0 {
-				add("brand colors " + strings.Join(in.Palette, ", "))
+			if colors := PaletteWords(in.Palette); colors != "" {
+				add("a " + colors + " color scheme")
 			}
 		case "copy", "feed":
 			if text := strings.TrimSpace(in.Text); text != "" {
